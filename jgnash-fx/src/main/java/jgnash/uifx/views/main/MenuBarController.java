@@ -483,6 +483,11 @@ public class MenuBarController implements MessageListener {
     }
 
     @FXML
+    private void handleDisplayDayBookReport() {
+        ReportActions.displayDayBookReport();
+    }
+
+    @FXML
     private void handleDisplayAccountRegisterReport() {
         ReportActions.displayAccountRegisterReport(null);
     }
