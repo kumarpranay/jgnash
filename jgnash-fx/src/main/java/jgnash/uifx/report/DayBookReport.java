@@ -76,7 +76,12 @@ public class DayBookReport extends Report {
                             entry.add("");
                         }
                         entry.add(account.toString());
-                        entry.add(transaction.getPayee());
+                        String payee = transaction.getPayee();
+                        String memo = transaction.getMemo(account);
+                        if ( memo != null && memo.length() > 0 ) {
+                            payee = payee + " -> " + memo;
+                        }
+                        entry.add(payee);
                         exchangeRate = (mainAccount.getCurrencyNode()).getExchangeRate(currencyNode);
                         entry.add((transaction.getAmount(mainAccount).multiply(exchangeRate)).setScale(2, RoundingMode.FLOOR).toString());
                         exchangeRate = (account.getCurrencyNode()).getExchangeRate(currencyNode);
