@@ -40,8 +40,8 @@ public class DayBookReport extends Report {
                 ResourceUtils.getString("Column.Account"),
                 ResourceUtils.getString("Column.Account"),
                 ResourceUtils.getString("Column.Payee"),
-                ResourceUtils.getString("Column.Debit"),
-                ResourceUtils.getString("Column.Credit")
+                ResourceUtils.getString("Column.Amount"),
+                ResourceUtils.getString("Column.Amount")
         };
 
         private final ColumnStyle[] columnStyles = new ColumnStyle[] {
@@ -73,13 +73,13 @@ public class DayBookReport extends Report {
                             entry.add(mainAccount.toString());
                             firstRow = false;
                         } else {
-                            entry.add("");
+                            entry.add(" \\_");
                         }
                         entry.add(account.toString());
                         String payee = transaction.getPayee();
                         String memo = transaction.getMemo(account);
                         if ( memo != null && memo.length() > 0 ) {
-                            payee = payee + " -> " + memo;
+                            payee = payee + " : " + memo;
                         }
                         entry.add(payee);
                         exchangeRate = (mainAccount.getCurrencyNode()).getExchangeRate(currencyNode);
