@@ -91,6 +91,11 @@ javafx {
 tasks.test {
     useJUnitPlatform()
 
+    jvmArgs(
+        "--add-exports=javafx.graphics/com.sun.glass.ui=ALL-UNNAMED",
+        "--add-opens=javafx.graphics/com.sun.glass.ui=ALL-UNNAMED"
+    )
+
     // we want display the following test events
     testLogging {
         events("PASSED", "STARTED", "FAILED", "SKIPPED")
