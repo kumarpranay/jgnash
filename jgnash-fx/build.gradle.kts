@@ -75,6 +75,14 @@ dependencies {
     runtimeOnly("org.openjfx:javafx-media:$javaFXVersion:mac")
     runtimeOnly("org.openjfx:javafx-swing:$javaFXVersion:mac")
     runtimeOnly("org.openjfx:javafx-web:$javaFXVersion:mac")
+
+    runtimeOnly("org.openjfx:javafx-base:$javaFXVersion:mac-aarch64")
+    runtimeOnly("org.openjfx:javafx-fxml:$javaFXVersion:mac-aarch64")
+    runtimeOnly("org.openjfx:javafx-controls:$javaFXVersion:mac-aarch64")
+    runtimeOnly("org.openjfx:javafx-graphics:$javaFXVersion:mac-aarch64")
+    runtimeOnly("org.openjfx:javafx-media:$javaFXVersion:mac-aarch64")
+    runtimeOnly("org.openjfx:javafx-swing:$javaFXVersion:mac-aarch64")
+    runtimeOnly("org.openjfx:javafx-web:$javaFXVersion:mac-aarch64")
     // end hack
 
     // required of Unit testing JavaFX
