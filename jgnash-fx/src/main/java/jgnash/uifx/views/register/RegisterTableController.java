@@ -51,6 +51,7 @@ import javafx.collections.WeakSetChangeListener;
 import javafx.collections.transformation.FilteredList;
 import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.ContextMenu;
 import javafx.scene.control.Label;
@@ -372,12 +373,29 @@ abstract class RegisterTableController {
      */
     private void scrollToTransaction(final Transaction transaction) {
         final int index = tableView.getItems().indexOf(transaction);
+        final int size = tableView.getItems().size();
 
-        if (index > 0) {
-            tableView.scrollTo(index - 1);
+        if (index >= 0 && size > 0) {
+            final double headerHeight = getNodeHeight(tableView.lookup(".column-header-background"));
+            final double rowHeight = tableView.getFixedCellSize() > 0
+                    ? tableView.getFixedCellSize()
+                    : getNodeHeight(tableView.lookup(".table-row-cell"));
+            final double bodyHeight = tableView.getHeight() - headerHeight;
+
+            if (rowHeight > 0 && bodyHeight > 0) {
+                final int visibleRows = Math.max(1, (int) (bodyHeight / rowHeight));
+                final int maxTopIndex = Math.max(0, size - visibleRows);
+                tableView.scrollTo(Math.min(Math.max(0, index - 1), maxTopIndex));
+            } else {
+                tableView.scrollTo(Math.max(0, index - 1));
+            }
         } else {
             tableView.scrollTo(transaction);
         }
+    }
+
+    private static double getNodeHeight(final Node node) {
+        return node != null ? node.getLayoutBounds().getHeight() : 0;
     }
 
     /**
@@ -681,10 +699,10 @@ abstract class RegisterTableController {
         }
 
         private void refreshTable() {
-            updateTableExecutor.execute(() -> {
+            updateTableExecutor.execute(() -> JavaFXUtils.runLater(() -> {
                 tableView.refresh();
                 tableViewManager.packTable();
-            });
+            }));
         }
 
         @Override
