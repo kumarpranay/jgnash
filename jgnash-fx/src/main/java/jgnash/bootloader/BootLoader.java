@@ -53,7 +53,7 @@ import java.util.logging.Logger;
  */
 public class BootLoader {
 
-    private static final String JFX_VERSION = "15.0.1";
+    private static final String JFX_VERSION = "17.0.14";
 
     private static final String MAVEN_REPO = "https://repo1.maven.org/maven2/org/openjfx/";
 
@@ -111,6 +111,10 @@ public class BootLoader {
         } else if (os.startsWith("Windows")) {
             return "win";
         } else if (os.startsWith("Darwin") || os.startsWith("Mac")) {
+            final String arch = System.getProperty("os.arch");
+            if ("aarch64".equals(arch) || "arm64".equals(arch)) {
+                return "mac-aarch64";
+            }
             return "mac";
         }
 
