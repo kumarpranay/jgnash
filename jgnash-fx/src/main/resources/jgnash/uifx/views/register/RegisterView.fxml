@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.ToolBar?>
 <?import javafx.scene.control.Tooltip?>
 <?import javafx.scene.control.TreeView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 <?import jgnash.uifx.resource.font.MaterialDesignLabel?>
 
 <BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
@@ -67,7 +70,14 @@
     </top>
     <center>
         <SplitPane fx:id="splitPane">
-            <TreeView fx:id="treeView" BorderPane.alignment="CENTER" minWidth="120"/>
+            <VBox minWidth="120">
+                <StackPane>
+                    <TextField fx:id="searchField" promptText="Search accounts..."/>
+                    <Label fx:id="searchMatchLabel" mouseTransparent="true" StackPane.alignment="CENTER_RIGHT"
+                           style="-fx-padding: 0 8 0 0; -fx-font-size: 0.9em; -fx-opacity: 0.6;"/>
+                </StackPane>
+                <TreeView fx:id="treeView" VBox.vgrow="ALWAYS"/>
+            </VBox>
             <StackPane fx:id="registerPane"/>
         </SplitPane>
     </center>

@@ -21,6 +21,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 import java.util.ResourceBundle;
 import java.util.UUID;
 import java.util.concurrent.ExecutorService;
@@ -29,9 +30,14 @@ import java.util.prefs.Preferences;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.SplitPane;
+import javafx.scene.control.TextField;
 import javafx.scene.control.TreeCell;
+import javafx.scene.control.TreeItem;
 import javafx.scene.control.TreeView;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.StackPane;
 
 import jgnash.engine.Account;
@@ -78,6 +84,12 @@ public class RegisterViewController {
     private Button packColumnsButton;
 
     @FXML
+    private TextField searchField;
+
+    @FXML
+    private Label searchMatchLabel;
+
+    @FXML
     private TreeView<Account> treeView;
 
     @FXML
@@ -94,6 +106,10 @@ public class RegisterViewController {
     private final AccountTypeFilter typeFilter = new AccountTypeFilter(Preferences.userNodeForPackage(getClass()));
 
     private RegisterPaneController registerPaneController;
+
+    private final List<TreeItem<Account>> searchMatches = new ArrayList<>();
+
+    private int currentMatchIndex = -1;
 
     private final AbstractAccountTreeController accountTreeController = new AbstractAccountTreeController() {
         @Override
@@ -140,7 +156,101 @@ public class RegisterViewController {
         // Restore divider location
         splitPane.setDividerPosition(0, preferences.getDouble(DIVIDER_POSITION, DEFAULT_DIVIDER_POSITION));
 
+        // Search and jump through matching accounts in the tree
+        searchField.textProperty().addListener((observable, oldValue, newValue) -> updateSearchMatches(newValue));
+        searchField.addEventHandler(KeyEvent.KEY_PRESSED, this::handleSearchKeyPressed);
+
         restoreLastSelectedAccount();
+    }
+
+    private void updateSearchMatches(final String query) {
+        searchMatches.clear();
+        currentMatchIndex = -1;
+
+        if (query != null && !query.trim().isEmpty() && treeView.getRoot() != null) {
+            final String lowerQuery = query.trim().toLowerCase(Locale.ROOT);
+            collectMatchingItems(treeView.getRoot(), lowerQuery, searchMatches);
+
+            if (!searchMatches.isEmpty()) {
+                currentMatchIndex = 0;
+                selectAndScrollTo(searchMatches.get(currentMatchIndex));
+            }
+        }
+
+        updateSearchMatchLabel(query);
+    }
+
+    private void updateSearchMatchLabel(final String query) {
+        if (query == null || query.trim().isEmpty()) {
+            searchMatchLabel.setText("");
+        } else if (searchMatches.isEmpty()) {
+            searchMatchLabel.setText("0/0");
+        } else if (searchMatches.size() == 1) {
+            searchMatchLabel.setText("1/1");
+        } else {
+            searchMatchLabel.setText((currentMatchIndex + 1) + "/" + searchMatches.size() + " ↑↓");
+        }
+    }
+
+    private void collectMatchingItems(final TreeItem<Account> item, final String lowerQuery,
+                                      final List<TreeItem<Account>> matches) {
+        final Account account = item.getValue();
+        if (account != null 
+                && account.getName().toLowerCase(Locale.ROOT).contains(lowerQuery)) {
+            matches.add(item);
+        }
+
+        for (final TreeItem<Account> child : item.getChildren()) {
+            collectMatchingItems(child, lowerQuery, matches);
+        }
+    }
+
+    private void handleSearchKeyPressed(final KeyEvent event) {
+        if (event.getCode() == KeyCode.ESCAPE) {
+            searchField.clear();
+            event.consume();
+            return;
+        }
+
+        if (searchMatches.isEmpty()) {
+            return;
+        }
+
+        if (event.getCode() == KeyCode.ENTER) {
+            if (event.isShiftDown()) {
+                cycleSearchMatch(-1);
+            } else {
+                cycleSearchMatch(1);
+            }
+            event.consume();
+        } else if (event.getCode() == KeyCode.DOWN) {
+            cycleSearchMatch(1);
+            event.consume();
+        } else if (event.getCode() == KeyCode.UP) {
+            cycleSearchMatch(-1);
+            event.consume();
+        }
+    }
+
+    private void cycleSearchMatch(final int step) {
+        currentMatchIndex = Math.floorMod(currentMatchIndex + step, searchMatches.size());
+        selectAndScrollTo(searchMatches.get(currentMatchIndex));
+        updateSearchMatchLabel(searchField.getText());
+    }
+
+    private void selectAndScrollTo(final TreeItem<Account> item) {
+        TreeItem<Account> parent = item.getParent();
+        while (parent != null) {
+            parent.setExpanded(true);
+            parent = parent.getParent();
+        }
+
+        treeView.getSelectionModel().select(item);
+
+        final int row = treeView.getRow(item);
+        if (row >= 0) {
+            treeView.scrollTo(row);
+        }
     }
 
     private void showAccount() {
