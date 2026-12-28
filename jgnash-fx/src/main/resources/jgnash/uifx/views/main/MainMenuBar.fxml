@@ -110,6 +110,7 @@
             <MenuItem text="%Menu.BalanceSheet.Name" onAction="#handleDisplayBalanceSheetReport"/>
             <MenuItem text="%Menu.ListOfAccounts.Name" onAction="#handleDisplayListOfAccountsReport"/>
             <MenuItem text="%Menu.DayBook.Name" onAction="#handleDisplayDayBookReport"/>
+            <MenuItem text="%Menu.MemoSearch.Name" onAction="#handleDisplayMemoSearchReport"/>
             <MenuItem text="%Menu.NetWorth.Name" onAction="#handleDisplayNetWorthReport"/>
             <MenuItem text="%Menu.Portfolio.Name" fx:id="portfolioReportMenuItem" onAction="#handleDisplayPortfolioReport"/>
             <MenuItem text="%Menu.ProfitLoss.Name" onAction="#handleDisplayProfitLossReport"/>

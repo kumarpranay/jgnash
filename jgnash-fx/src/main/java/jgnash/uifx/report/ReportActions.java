@@ -84,6 +84,19 @@ public class ReportActions {
         reportPair.getStage().show();
     }
 
+    public static void displayMemoSearchReport() {
+        final FXMLUtils.Pair<ReportViewerDialogController> reportPair =
+                FXMLUtils.load(ReportViewerDialogController.class.getResource("ReportViewerDialog.fxml"),
+                        ResourceUtils.getString("Title.MemoSearch"));
+
+        reportPair.getController().loadReportController("MemoSearchReport.fxml");
+
+        // Preserve size and location
+        StageUtils.addBoundsListener(reportPair.getStage(), MemoSearchReportController.class, MainView.getPrimaryStage());
+
+        reportPair.getStage().show();
+    }
+
     public static void displayAccountRegisterReport(@Nullable final Account account) {
         final FXMLUtils.Pair<ReportViewerDialogController> reportPair =
                 FXMLUtils.load(ReportViewerDialogController.class.getResource("ReportViewerDialog.fxml"),

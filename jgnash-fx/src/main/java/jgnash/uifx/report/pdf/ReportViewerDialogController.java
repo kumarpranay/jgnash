@@ -325,7 +325,6 @@ public class ReportViewerDialogController {
     }
 
     private void refreshReport() {
-        System.out.println("Report was Refreshed!!!!!");
         refresh();
     }
 
