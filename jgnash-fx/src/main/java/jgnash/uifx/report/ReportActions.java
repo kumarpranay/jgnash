@@ -71,6 +71,19 @@ public class ReportActions {
         reportPair.getStage().show();
     }
 
+    public static void displayDayBookReport() {
+        final FXMLUtils.Pair<ReportViewerDialogController> reportPair =
+                FXMLUtils.load(ReportViewerDialogController.class.getResource("ReportViewerDialog.fxml"),
+                        ResourceUtils.getString("Title.DayBook"));
+
+        reportPair.getController().loadReportController("DayBookReport.fxml");
+
+        // Preserve size and location
+        StageUtils.addBoundsListener(reportPair.getStage(), DayBookReportController.class, MainView.getPrimaryStage());
+
+        reportPair.getStage().show();
+    }
+
     public static void displayAccountRegisterReport(@Nullable final Account account) {
         final FXMLUtils.Pair<ReportViewerDialogController> reportPair =
                 FXMLUtils.load(ReportViewerDialogController.class.getResource("ReportViewerDialog.fxml"),
