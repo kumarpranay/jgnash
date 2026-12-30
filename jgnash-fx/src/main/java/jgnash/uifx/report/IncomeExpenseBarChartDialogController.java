@@ -29,6 +29,7 @@ import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.value.ChangeListener;
 import javafx.fxml.FXML;
+import javafx.scene.Cursor;
 import javafx.scene.Scene;
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.XYChart;
@@ -49,7 +50,6 @@ import jgnash.text.NumericFormats;
 import jgnash.time.DateUtils;
 import jgnash.uifx.Options;
 import jgnash.uifx.control.DatePickerEx;
-import jgnash.uifx.resource.cursor.CustomCursor;
 import jgnash.uifx.util.FXMLUtils;
 import jgnash.uifx.util.InjectFXML;
 import jgnash.uifx.util.JavaFXUtils;
@@ -209,7 +209,7 @@ public class IncomeExpenseBarChartDialogController {
             pair.getController().setParameters(accountType, startDate, endDate);
         });
 
-        data.getNode().setOnMouseEntered(event -> data.getNode().setCursor(CustomCursor.getZoomInCursor()) );
+        data.getNode().setCursor(Cursor.HAND);
     }
 
     private BigDecimal getSum(final List<Account> accounts, final LocalDate statDate, final LocalDate endDate) {

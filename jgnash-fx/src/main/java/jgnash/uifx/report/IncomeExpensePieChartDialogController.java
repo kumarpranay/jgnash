@@ -83,6 +83,8 @@ public class IncomeExpensePieChartDialogController {
 
     private boolean nodeFocused = false;
 
+    private boolean settingParameters = false;
+
     private static final String LAST_ACCOUNT = "lastAccount";
 
     @FXML
@@ -122,7 +124,7 @@ public class IncomeExpensePieChartDialogController {
         startDatePicker.setValue(endDatePicker.getValue().minusYears(1));
 
         final ChangeListener<Object> listener = (observable, oldValue, newValue) -> {
-            if (newValue != null) {
+            if (newValue != null && !settingParameters) {
                 updateChart();
                 preferences.put(LAST_ACCOUNT, accountComboBox.getValue().getUuid().toString());
             }
@@ -242,19 +244,24 @@ public class IncomeExpensePieChartDialogController {
     }
 
     void setParameters(final AccountType accountType, final LocalDate startDate, final LocalDate endDate) {
-        //PK: dates can be directly set
-        startDatePicker.setValue(startDate);
-        endDatePicker.setValue(endDate);
+        settingParameters = true;
+        try {
+            //PK: dates can be directly set
+            startDatePicker.setValue(startDate);
+            endDatePicker.setValue(endDate);
 
-        //PK: We assume that the root of all income or expense accounts is one account under the root. Select that
-        final Engine engine = EngineFactory.getEngine(EngineFactory.DEFAULT);
-        Objects.requireNonNull(engine);
+            //PK: We assume that the root of all income or expense accounts is one account under the root. Select that
+            final Engine engine = EngineFactory.getEngine(EngineFactory.DEFAULT);
+            Objects.requireNonNull(engine);
 
-        for ( final Account comboAccount : accountComboBox.getItems() ) {
-            if ( (accountType == comboAccount.getAccountType()) && (comboAccount.getParent() == engine.getRootAccount()) ) {
-                accountComboBox.setValue(comboAccount);
-                break;
+            for (final Account comboAccount : accountComboBox.getItems()) {
+                if ((accountType == comboAccount.getAccountType()) && (comboAccount.getParent() == engine.getRootAccount())) {
+                    accountComboBox.setValue(comboAccount);
+                    break;
+                }
             }
+        } finally {
+            settingParameters = false;
         }
     }
 
